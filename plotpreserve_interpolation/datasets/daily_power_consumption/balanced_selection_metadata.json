@@ -1,0 +1,27 @@
+{
+  "selection_rule": "deterministic first-in-input-order per year and season",
+  "season_counts": {
+    "Winter": 540,
+    "Summer": 528
+  },
+  "years": {
+    "2007": {
+      "bundled_csv": "seasonal_cluster_points_2007_balanced.csv",
+      "winter_rows": 540,
+      "summer_rows": 528,
+      "total_rows": 1068
+    },
+    "2008": {
+      "bundled_csv": "seasonal_cluster_points_2008_balanced.csv",
+      "winter_rows": 540,
+      "summer_rows": 528,
+      "total_rows": 1068
+    },
+    "2009": {
+      "bundled_csv": "seasonal_cluster_points_2009_balanced.csv",
+      "winter_rows": 540,
+      "summer_rows": 528,
+      "total_rows": 1068
+    }
+  }
+}

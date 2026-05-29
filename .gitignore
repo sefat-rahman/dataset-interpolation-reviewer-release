@@ -1,0 +1,11 @@
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.DS_Store
+Thumbs.db
+
+# Reviewer-generated frame outputs. The repository ships source data,
+# precomputed website assets, and code; reviewers can regenerate frames locally.
+plotpreserve_interpolation/outputs/
+plotpreserve_interpolation/outputs_*/
