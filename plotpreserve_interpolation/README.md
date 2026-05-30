@@ -28,13 +28,13 @@ python -B run_interpolation_experiments.py --datasets daily_power_consumption --
 # Air Quality, May to June linear interpolation with cluster merge/split mapping.
 python -B run_interpolation_experiments.py --datasets air_quality --methods linear --transitions 2004_05_to_2004_06
 
-# Perturbation-guided topology combined smoothing, 20 random perturbations per frame.
-python -B run_interpolation_experiments.py --datasets daily_power_consumption --methods smoothing --source-year 2007 --target-year 2008 --smoothing-families topology_combined_worst --trials-per-step 20 --perturbation-directions uniform
+# Perturbation-guided structural combined smoothing, 20 random perturbations per frame.
+python -B run_interpolation_experiments.py --datasets daily_power_consumption --methods smoothing --source-year 2007 --target-year 2008 --smoothing-families structural_combined_worst --trials-per-step 20 --perturbation-directions uniform
 ```
 
 Core modules:
 
 - `mapping/`: one-to-one, random, Hungarian, groupwise, many-to-one merge, and one-to-many split correspondence.
 - `data_modification/`: linear frames, merge/split transition phases, and perturbation candidates.
-- `error_checking/`: statistics, density, topology, and normalized objective scores.
+- `error_checking/`: statistics, distributional, structural, and normalized objective scores.
 - `experiments/`: presets, run-spec construction, and end-to-end pipeline.

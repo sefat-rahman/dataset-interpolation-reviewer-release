@@ -20,6 +20,16 @@ sys.dont_write_bytecode = True
 PACKAGE_DIR = Path(__file__).resolve().parent
 
 
+def public_label(value: object) -> str:
+    return (
+        str(value)
+        .replace("topology", "structural")
+        .replace("Topology", "Structural")
+        .replace("density", "distributional")
+        .replace("Density", "Distributional")
+    )
+
+
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(
         description=(
@@ -39,7 +49,7 @@ def parse_args() -> argparse.Namespace:
         "--smoothing-families",
         nargs="+",
         choices=SMOOTHING_FAMILIES,
-        default=["topology_combined_worst"],
+        default=["structural_combined_worst"],
     )
     parser.add_argument("--trials-per-step", nargs="+", type=int, default=[20])
     parser.add_argument(
@@ -105,8 +115,8 @@ def main() -> None:
                 spec.method,
                 spec.transition_name,
                 spec.mapping_mode,
-                spec.smoothing_family or "",
-                spec.objective or "",
+                public_label(spec.smoothing_family or ""),
+                public_label(spec.objective or ""),
                 spec.perturbation_direction if spec.method == "smoothing" else "",
                 spec.trials_per_step if spec.method == "smoothing" else "",
             )

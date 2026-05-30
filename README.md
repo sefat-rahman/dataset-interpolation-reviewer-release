@@ -128,16 +128,16 @@ Air Quality, May to June linear interpolation:
 python -B run_interpolation_experiments.py --datasets air_quality --methods linear --transitions 2004_05_to_2004_06
 ```
 
-Topology combined perturbation-guided smoothing, 20 random perturbations per frame:
+Structural combined perturbation-guided smoothing, 20 random perturbations per frame:
 
 ```bash
-python -B run_interpolation_experiments.py --datasets daily_power_consumption --methods smoothing --source-year 2007 --target-year 2008 --smoothing-families topology_combined_worst --trials-per-step 20 --perturbation-directions uniform
+python -B run_interpolation_experiments.py --datasets daily_power_consumption --methods smoothing --source-year 2007 --target-year 2008 --smoothing-families structural_combined_worst --trials-per-step 20 --perturbation-directions uniform
 ```
 
-Density individual smoothing, 50 random perturbations per frame:
+Distributional individual smoothing, 50 random perturbations per frame:
 
 ```bash
-python -B run_interpolation_experiments.py --datasets daily_power_consumption --methods smoothing --source-year 2007 --target-year 2008 --smoothing-families density_individual --trials-per-step 50 --perturbation-directions uniform
+python -B run_interpolation_experiments.py --datasets daily_power_consumption --methods smoothing --source-year 2007 --target-year 2008 --smoothing-families distributional_individual --trials-per-step 50 --perturbation-directions uniform
 ```
 
 Optional analysis outputs:
@@ -151,7 +151,7 @@ python -B run_interpolation_experiments.py --save-analysis --save-figures
 
 - `plotpreserve_interpolation/mapping/`: random, Hungarian, ID-exact, and cluster merge/split mapping.
 - `plotpreserve_interpolation/data_modification/`: linear interpolation, merge/split phases, and perturbation candidates.
-- `plotpreserve_interpolation/error_checking/`: topology, statistics, density, and normalized objective scoring used to select perturbation-guided frames.
+- `plotpreserve_interpolation/error_checking/`: structural, statistics, distributional, and normalized objective scoring used to select perturbation-guided frames.
 - `plotpreserve_interpolation/experiments/`: run presets and end-to-end orchestration.
 - `plotpreserve_interpolation/datasets/`: bundled Air Quality and Daily Power Consumption inputs.
 

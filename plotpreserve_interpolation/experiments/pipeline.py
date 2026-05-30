@@ -32,7 +32,7 @@ from ..error_checking import (
 from ..mapping import build_mapping
 from ..models import MetricBundle, PixelTransform, PointFrame, RunSummary, SegmentMapping, TransitionPair
 from ..visualization import save_metric_plot, save_scatter_animation
-from .presets import AIR_QUALITY_MONTHS, POWER_MAPPING_MODES, adjacent_pairs, filter_transitions, variant_label
+from .presets import AIR_QUALITY_MONTHS, POWER_MAPPING_MODES, adjacent_pairs, filter_transitions, normalize_smoothing_family, variant_label
 
 
 PACKAGE_DIR = Path(__file__).resolve().parents[1]
@@ -104,7 +104,8 @@ def iter_specs(args) -> Iterable[RunSpec]:
                 mapping_mode = "cluster_merge_split" if dataset == "air_quality" else args.smoothing_mapping_mode
                 for trials in args.trials_per_step:
                     for direction in args.perturbation_directions:
-                        for family in args.smoothing_families:
+                        for selected_family in args.smoothing_families:
+                            family = normalize_smoothing_family(selected_family)
                             if family == "topology_combined_worst":
                                 yield RunSpec(dataset, "smoothing", transition, mapping_mode, family, "topology_combined_worst", direction, trials)
                             elif family == "density_combined_worst":

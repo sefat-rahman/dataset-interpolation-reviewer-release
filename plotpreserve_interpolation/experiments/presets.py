@@ -24,12 +24,25 @@ MAIN_POWER_MAPPING_MODES = (
     "random_any",
 )
 
-SMOOTHING_FAMILIES = (
+INTERNAL_SMOOTHING_FAMILIES = (
     "topology_combined_worst",
     "density_combined_worst",
     "topology_individual",
     "density_individual",
 )
+
+PUBLIC_SMOOTHING_ALIASES = {
+    "structural_combined_worst": "topology_combined_worst",
+    "distributional_combined_worst": "density_combined_worst",
+    "structural_individual": "topology_individual",
+    "distributional_individual": "density_individual",
+}
+
+SMOOTHING_FAMILIES = tuple(PUBLIC_SMOOTHING_ALIASES)
+
+
+def normalize_smoothing_family(family: str) -> str:
+    return PUBLIC_SMOOTHING_ALIASES.get(family, family)
 
 
 def adjacent_pairs(values: tuple[str, ...] | list[str]) -> tuple[TransitionPair, ...]:
